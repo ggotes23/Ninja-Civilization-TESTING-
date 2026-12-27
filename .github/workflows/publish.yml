@@ -12,11 +12,11 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install Rojo
         run: |
-          curl -L https://github.com/rojo-rbx/rojo/releases/latest/download/rojo-linux.zip -o rojo.zip
-          unzip rojo.zip
-          chmod +x rojo
+          curl -L https://github.com/rojo-rbx/rojo/releases/download/v7.4.4/rojo-7.4.4-linux-x86_64.zip -o rojo.zip
+          unzip rojo.zip -d rojo_bin
+          chmod +x rojo_bin/rojo
       - name: Build place
-        run: ./rojo build -o game.rbxlx default.project.json
+        run: ./rojo_bin/rojo build -o game.rbxlx default.project.json
       - name: Publish to Roblox
         env:
           API_KEY: ${{ secrets.ROBLOX_API_KEY }}
