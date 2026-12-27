@@ -1,0 +1,1 @@
+print("¡Ninja Civilization iniciado!")
